@@ -1,36 +1,41 @@
-$(window).load(function() {
-
+(function () {
     "use strict";
 
-    /*
-     ----------------------------------------------------------------------
-     Preloader
-     ----------------------------------------------------------------------
-     */
-    $(".loader").delay(400).fadeOut();
-    $(".animationload").delay(400).fadeOut("fast");
+    function fadeOut(el, delayMs, durationMs) {
+        if (!el) {
+            return;
+        }
+        window.setTimeout(function () {
+            el.style.opacity = "1";
+            el.style.transition = "opacity " + durationMs + "ms ease";
+            void el.offsetWidth;
+            el.style.opacity = "0";
+            window.setTimeout(function () {
+                el.style.display = "none";
+            }, durationMs);
+        }, delayMs);
+    }
 
-});
+    function bindLightSwitch() {
+        var lightSwitch = document.getElementById("sw");
+        if (!lightSwitch) {
+            return;
+        }
+        var apply = function () {
+            document.body.classList.toggle("light", lightSwitch.checked);
+        };
+        lightSwitch.addEventListener("change", apply);
+        apply();
+    }
 
-$(document).ready(function() {
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindLightSwitch);
+    } else {
+        bindLightSwitch();
+    }
 
-    $('.sw_btn').on("click", function(){
-        $("body").toggleClass("light");
+    window.addEventListener("load", function () {
+        fadeOut(document.querySelector(".loader"), 400, 400);
+        fadeOut(document.querySelector(".animationload"), 400, 200);
     });
-
-    /*
-     ----------------------------------------------------------------------
-     Nice scroll
-     ----------------------------------------------------------------------
-     */
-    $("html").niceScroll({
-        cursorcolor: '#fff',
-        cursoropacitymin: '0',
-        cursoropacitymax: '1',
-        cursorwidth: '2px',
-        zindex: 999999,
-        horizrailenabled: false,
-        enablekeyboard: false
-    });
-
-});
+})();
