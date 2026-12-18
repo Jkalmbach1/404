@@ -1,13 +1,37 @@
+*,
+*::before,
+*::after{
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
 *{
     font-family: 'Raleway', Helvetica, Arial, sans-serif;
     font-weight: 300;
 }
 html{
     height: 100%;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff transparent;
+}
+html::-webkit-scrollbar{
+    width: 2px;
+    height: 0;
+}
+html::-webkit-scrollbar-thumb{
+    background: #ffffff;
+}
+html::-webkit-scrollbar-track{
+    background: transparent;
 }
 body{
     position: relative;
     height: 100%;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.42857143;
     background-color: #000c2f;
 }
 
@@ -21,6 +45,8 @@ p{
 
 img{
     background-size: auto;
+    border: 0;
+    vertical-align: middle;
 }
 
 .error{
@@ -42,8 +68,43 @@ img{
     color:    #ffffff;
 }
 
+/* Layout rules previously supplied by Bootstrap 3.3.6. */
 .container{
     position: relative;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+@media (min-width: 768px){
+    .container{
+        width: 750px;
+    }
+}
+@media (min-width: 992px){
+    .container{
+        width: 970px;
+    }
+}
+@media (min-width: 1200px){
+    .container{
+        width: 1170px;
+    }
+}
+.row{
+    margin-right: -15px;
+    margin-left: -15px;
+}
+.row::before,
+.row::after{
+    display: table;
+    content: " ";
+}
+.row::after{
+    clear: both;
+}
+.text-center{
+    text-align: center;
 }
 
 /* ------------------

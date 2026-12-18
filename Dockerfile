@@ -1,4 +1,7 @@
-FROM nginx:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.29-alpine
+
+# Image runs as nginx (uid 101). Become root only to install files.
+USER root
 
 RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
 
@@ -10,10 +13,16 @@ COPY assets/ /usr/share/nginx/html/assets/
 
 RUN mkdir -p /tmp/client_temp /tmp/proxy_temp_path /tmp/fastcgi_temp \
              /tmp/uwsgi_temp /tmp/scgi_temp \
-    && chown -R nginx:nginx /usr/share/nginx/html /var/log/nginx \
+             /var/log/nginx /var/cache/nginx \
+    && chown -R nginx:nginx /usr/share/nginx/html /var/log/nginx /var/cache/nginx \
+                            /etc/nginx \
                             /tmp/client_temp /tmp/proxy_temp_path \
                             /tmp/fastcgi_temp /tmp/uwsgi_temp /tmp/scgi_temp \
-    && chmod -R 755 /usr/share/nginx/html
+    && chmod -R 755 /usr/share/nginx/html \
+    && chmod 755 /tmp/client_temp /tmp/proxy_temp_path \
+                 /tmp/fastcgi_temp /tmp/uwsgi_temp /tmp/scgi_temp
 
-EXPOSE 80
+USER nginx
+
+EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]
